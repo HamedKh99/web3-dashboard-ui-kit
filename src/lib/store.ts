@@ -3,16 +3,11 @@
 import { create } from "zustand";
 import type { Address } from "viem";
 
-export type ConnectionStatus = "disconnected" | "connecting" | "connected";
+import { MOCK_ADDRESS, MOCK_TOKENS } from "./constants";
+import type { Token } from "./types";
 
-export interface Token {
-  symbol: string;
-  name: string;
-  balance: number;
-  price: number;
-  change24h: number; // percentage, e.g. +5.32 or -2.14
-  icon: string; // emoji or URL placeholder
-}
+export type { Token };
+export type ConnectionStatus = "disconnected" | "connecting" | "connected";
 
 export interface TransactionRequest {
   id: string;
@@ -37,43 +32,6 @@ export interface WalletState {
   confirmTransaction: () => Promise<void>;
   cancelTransaction: () => void;
 }
-
-const MOCK_ADDRESS: Address = "0x1a2B3c4D5e6F7890AbCdEf1234567890aBcDeF12";
-
-const MOCK_TOKENS: Token[] = [
-  {
-    symbol: "ETH",
-    name: "Ethereum",
-    balance: 4.2069,
-    price: 3_841.27,
-    change24h: 5.32,
-    icon: "⟠",
-  },
-  {
-    symbol: "SOL",
-    name: "Solana",
-    balance: 128.5,
-    price: 187.43,
-    change24h: -2.14,
-    icon: "◎",
-  },
-  {
-    symbol: "ARB",
-    name: "Arbitrum",
-    balance: 3_200,
-    price: 1.87,
-    change24h: 12.7,
-    icon: "🔵",
-  },
-  {
-    symbol: "MATIC",
-    name: "Polygon",
-    balance: 15_000,
-    price: 0.92,
-    change24h: -0.45,
-    icon: "🟣",
-  },
-];
 
 export const useWalletStore = create<WalletState>((set, get) => ({
   status: "disconnected",

@@ -17,6 +17,10 @@ import {
   X,
 } from "lucide-react";
 
+import {
+  MOCK_CONFIRMED_BLOCK,
+  MOCK_EST_GAS_FEE,
+} from "@/lib/constants";
 import { useWalletStore } from "@/lib/store";
 import type { PanInfo } from "framer-motion";
 
@@ -194,7 +198,7 @@ export const TransactionModal = () => {
                         <span>Est. Gas Fee</span>
                       </div>
                       <span className="font-mono text-sm text-white/60">
-                        ~0.0024 ETH
+                        {MOCK_EST_GAS_FEE}
                       </span>
                     </div>
 
@@ -266,7 +270,7 @@ export const TransactionModal = () => {
                       Transaction Confirmed!
                     </h2>
                     <p className="font-mono text-sm text-white/40">
-                      Block #18,294,721
+                      Block #{MOCK_CONFIRMED_BLOCK}
                     </p>
                   </motion.div>
                 )}

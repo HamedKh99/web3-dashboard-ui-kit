@@ -3,12 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowLeftRight, Github, Send, ShieldCheck } from "lucide-react";
 
-import { AssetCard } from "@/components/web3/AssetCard";
-import { ConnectButton } from "@/components/web3/ConnectButton";
-import { TransactionModal } from "@/components/web3/TransactionModal";
+import { AssetCard, ConnectButton, TransactionModal } from "@/components/web3";
+import { DEFAULT_SEND_TO_ADDRESS } from "@/lib/constants";
 import { useWalletStore } from "@/lib/store";
 import type { LucideIcon } from "lucide-react";
-import type { Address } from "viem";
 
 interface SectionProps {
   title: string;
@@ -62,7 +60,7 @@ function TransactionTriggers() {
           type: "send",
           token: "ETH",
           amount: 0.5,
-          to: "0xDeaDbeefdEAdbeefdEadbEEFdeadbeEFdEaDbeeF" as Address,
+          to: DEFAULT_SEND_TO_ADDRESS,
         }),
     },
     {
@@ -148,7 +146,7 @@ export default function Home() {
           </p>
 
           <motion.a
-            href="https://github.com"
+            href="https://github.com/HamedKh99/web3-dashboard-ui-kit"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/3 px-5 py-2.5 text-sm text-white/50 transition-colors hover:border-white/20 hover:text-white"

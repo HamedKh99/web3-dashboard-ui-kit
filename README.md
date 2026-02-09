@@ -19,13 +19,11 @@
 
 ## Visual Showcase
 
-![Dashboard Preview](./public/preview.png)
-<!-- PLACE YOUR SCREENSHOT HERE — Run the dev server and capture the full page -->
+![Dashboard Preview](./public/preview.jpg)
 
 | Connect Button | Asset Cards | Transaction Modal |
 | :---: | :---: | :---: |
 | ![Connect Button](./public/screenshots/connect-button.png) | ![Asset Cards](./public/screenshots/asset-cards.png) | ![Transaction Modal](./public/screenshots/transaction-modal.png) |
-<!-- PLACE YOUR COMPONENT SCREENSHOTS HERE -->
 
 ---
 
